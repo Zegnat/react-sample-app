@@ -37,7 +37,7 @@
     "@types/react-dom": "19.3.0",
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
-    "preact": "10.29.8",
+    "preact": "11.3.0",
     "prettier": "3.10.2",
     "rollup-plugin-license": "3.7.2",
     "typescript": "6.0.3",
