@@ -44,7 +44,6 @@
     "typescript-eslint": "8.75.0"
   },
   "overrides": {
-    "@babel/plugin-transform-runtime": "^7.29.0",
     "css-what": "^8.1.0",
     "domutils": "^4.1.2"
   },
