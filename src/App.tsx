@@ -7,15 +7,10 @@ import { Form } from "./Form";
 import { Loader } from "./Loader";
 import { Result } from "./Result";
 
-enum State {
-  WaitingForInput,
-  Loading,
-  ShowingResult,
-  Error,
-}
+type State = "WaitingForInput" | "Loading" | "ShowingResult" | "Error";
 
 const App = () => {
-  const [state, setState] = useState(State.WaitingForInput);
+  const [state, setState] = useState<State>("WaitingForInput");
 
   const [results, setResults] = useState({ numWords: 0, numLetters: 0 });
 
@@ -28,26 +23,26 @@ const App = () => {
     if (typeof value !== "string") {
       return;
     }
-    setState(State.Loading);
+    setState("Loading");
     void analyzeText(value).then(
       (result) => {
         setResults(result);
-        setState(State.ShowingResult);
+        setState("ShowingResult");
       },
       () => {
-        setState(State.Error);
+        setState("Error");
       },
     );
   };
 
   let appState = <Form onSubmit={analyse} />;
-  if (state === State.Loading) {
+  if (state === "Loading") {
     appState = <Loader />;
-  } else if (state === State.ShowingResult) {
+  } else if (state === "ShowingResult") {
     appState = (
       <Result numWords={results.numWords} numLetters={results.numLetters} />
     );
-  } else if (state === State.Error) {
+  } else if (state === "Error") {
     appState = <Error />;
   }
 
